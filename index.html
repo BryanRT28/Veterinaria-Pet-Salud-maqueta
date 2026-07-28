@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinaria Pet Salud | Cuidamos a quienes más amas 🐾</title>
+    
+    <!-- Google Fonts: Fredoka & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        petsalud: {
+                            red: '#E52321',
+                            redDark: '#C41A19',
+                            blue: '#0D3B99',
+                            blueDark: '#08297A',
+                            yellow: '#F59E0B',
+                            lightBg: '#F8FAFC'
+                        },
+                        creamBg: '#FAFAF9'
+                    },
+                    fontFamily: {
+                        heading: ['Fredoka', 'sans-serif'],
+                        sans: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+
+        /* ANIMACIÓN DE FLOTAR PARA EL RECTÁNGULO */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: float 1.5s ease-in-out infinite;
+        }
+
+        /* MARQUESINA SUPERIOR CONTINUA */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 22s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* PATRÓN DE HUELLITAS DE FONDO */
+        .bg-paws {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='%230D3B99'%3E%3Cg transform='translate(40,40) rotate(-22 25 25)' fill-opacity='0.05'%3E%3Ccircle cx='12' cy='10' r='5'/%3E%3Ccircle cx='23' cy='4' r='5'/%3E%3Ccircle cx='35' cy='5' r='5'/%3E%3Ccircle cx='44' cy='13' r='5'/%3E%3Cpath d='M29 18c-7 0-12 5-12 10 0 4 4 6.5 8 6.5 2.5 0 4-2 5-2s2.5 2 5 2c4 0 8-2.5 8-6.5 0-5-6.5-10-14-10z'/%3E%3C/g%3E%3Cg transform='translate(180,60) rotate(32 25 25)' fill-opacity='0.05'%3E%3Ccircle cx='12' cy='10' r='6'/%3E%3Ccircle cx='24' cy='3' r='6'/%3E%3Ccircle cx='37' cy='4' r='6'/%3E%3Ccircle cx='47' cy='14' r='6'/%3E%3Cpath d='M30 19c-8 0-14 6-14 12 0 5 5 8 10 8 3 0 5-2.5 6-2.5s3 2.5 6 2.5c5 0 10-3 10-8 0-6-7-12-18-12z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 280px 280px;
+        }
+
+        @media (min-width: 768px) {
+            .bg-paws {
+                background-size: 360px 380px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-creamBg text-slate-800 antialiased selection:bg-petsalud-red selection:text-white bg-paws">
+
+    <!-- Topbar Banner (Marquee Continuo) -->
+    <div class="bg-petsalud-blue text-white text-xs py-2.5 uppercase font-semibold shadow-sm overflow-hidden relative w-full">
+        <div class="marquee-track flex whitespace-nowrap">
+            <span class="px-8">🚨 PET SALUD | Cuidamos su salud, ¡porque ellos son parte de tu familia! 🐶🐱🐰</span>
+            <span class="px-8">📍 SEDE PURUCHUCO (ATE): Calle Moscú 153 (Espaldas Real Plaza)</span>
+            <span class="px-8">📍 SEDE VIRREYES (SANTA ANITA): Av. Los Virreyes Mz. A Lote 16</span>
+            <span class="px-8">🩺 Médicos Veterinarios Cirujanos Especializados</span>
+            <span class="px-8">🚨 PET SALUD | Cuidamos su salud, ¡porque ellos son parte de tu familia! 🐶🐱🐰</span>
+            <span class="px-8">📍 SEDE PURUCHUCO (ATE): Calle Moscú 153 (Espaldas Real Plaza)</span>
+        </div>
+    </div>
+
+    <!-- NAVBAR PRINCIPAL -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm transition-all duration-300">
+        <div class="w-full px-4 sm:px-8 lg:px-12">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo con Nombre visible en Móvil y Escritorio -->
+                <a href="#" class="flex items-center gap-2.5 sm:gap-3 hover:opacity-90 transition-opacity">
+                    <div class="h-10 sm:h-12 w-auto flex-shrink-0">
+                        <img src="img/logo.png" alt="Logo Veterinaria Pet Salud" class="h-full w-auto object-contain">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading text-lg sm:text-2xl font-extrabold tracking-tight text-petsalud-blue leading-none">
+                            PET SALUD <span class="text-petsalud-red">VETERINARIA</span>
+                        </span>
+                        <span class="text-[8px] sm:text-[10px] font-bold text-stone-500 uppercase tracking-widest mt-0.5">
+                            Salud y Bienestar Mascotas
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Escritorio -->
+                <div class="hidden md:flex items-center space-x-7 text-xs font-bold uppercase tracking-wider text-stone-700">
+                    <a href="#promociones" class="hover:text-petsalud-red transition-colors">Campañas & Promos</a>
+                    <a href="#servicios" class="hover:text-petsalud-red transition-colors">Servicios Médicos</a>
+                    <a href="#opiniones" class="hover:text-petsalud-red transition-colors">Opiniones</a>
+                    <a href="#requisitos" class="hover:text-petsalud-red transition-colors">Requisitos Cirugía</a>
+                    <a href="#sedes" class="hover:text-petsalud-red transition-colors">Nuestras Sedes</a>
+                    <a href="#faq" class="hover:text-petsalud-red transition-colors">Preguntas</a>
+                </div>
+
+                <!-- Botón CTA Desktop -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="https://wa.me/51990261137?text=¡Hola%20Pet%20Salud!%20🐾%20Deseo%20agendar%20una%20cita%20médica." target="_blank" class="bg-petsalud-red hover:bg-petsalud-redDark text-white font-bold px-6 py-3 rounded-full text-xs shadow-md transition-all transform hover:scale-105 flex items-center gap-2">
+                        <span>💬 Agendar Cita</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" class="md:hidden text-petsalud-blue p-2 focus:outline-none" aria-label="Abrir Menú">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menú Lateral Móvil -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <div id="mobile-sidebar" class="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between">
+        <div>
+            <div class="p-6 border-b border-stone-100 flex justify-between items-center bg-stone-50">
+                <div class="flex items-center gap-3">
+                    <img src="img/logo.png" alt="Pet Salud" class="w-10 h-10 object-contain">
+                    <span class="font-heading font-bold text-xl text-petsalud-blue">PET SALUD</span>
+                </div>
+                <button id="close-menu-btn" aria-label="Cerrar Menú" class="text-stone-400 hover:text-stone-900 p-2 rounded-full">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 flex flex-col space-y-4 text-stone-800 font-bold text-xs uppercase tracking-wider">
+                <a href="#promociones" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-stone-50 transition-colors">Campañas & Promociones</a>
+                <a href="#servicios" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-stone-50 transition-colors">Servicios Médicos</a>
+                <a href="#opiniones" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-stone-50 transition-colors">Opiniones Clientes</a>
+                <a href="#requisitos" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-stone-50 transition-colors">Requisitos Cirugía</a>
+                <a href="#sedes" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-stone-50 transition-colors">Sedes Puruchuco & Virreyes</a>
+                <a href="#faq" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-stone-50 transition-colors">Preguntas Frecuentes</a>
+            </div>
+        </div>
+
+        <div class="p-6 border-t border-stone-100 bg-stone-50">
+            <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20agendar%20una%20cita." target="_blank" class="w-full bg-petsalud-red hover:bg-petsalud-redDark text-white font-bold py-3.5 px-6 rounded-2xl shadow-md flex items-center justify-center gap-2 text-xs text-center uppercase tracking-wider">
+                <span>💬 WhatsApp Directo</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- HERO BANNER VETERINARIO -->
+    <header class="w-full bg-gradient-to-r from-petsalud-blue via-blue-900 to-petsalud-blue text-white py-12 sm:py-16 border-b-4 border-petsalud-red relative overflow-hidden">
+        <div class="w-full px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <div class="lg:col-span-7 reveal">
+                    <span class="inline-block bg-petsalud-red text-white font-bold text-xs uppercase px-4 py-1.5 rounded-full tracking-widest mb-4 shadow-sm">
+                        🩺 Atención Veterinaria Especializada.
+                    </span>
+                    <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+                        Atención Médica Profesional para <span class="text-petsalud-yellow">Perros, Gatos y Conejos</span>.
+                    </h1>
+                    <p class="text-blue-100 text-xs sm:text-base font-medium mb-8 leading-relaxed max-w-2xl">
+                        Esterilizaciones, ecografías, análisis de sangre, vacunas, higiene y perfil profiláctico. Cuidamos a tu engreído con amor, higiene y la mayor dedicación.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="#promociones" class="bg-petsalud-red hover:bg-petsalud-redDark text-white font-extrabold px-8 py-4 rounded-2xl text-center shadow-xl transition-all text-xs tracking-widest uppercase">
+                            🎉 Ver Campañas con Descuento
+                        </a>
+                        <a href="#sedes" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-extrabold px-8 py-4 rounded-2xl text-center transition-all text-xs tracking-widest uppercase">
+                            📍 Ver Horarios y Sedes
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center reveal delay-200">
+                    <div class="w-full max-w-md bg-white p-3 rounded-3xl shadow-2xl border-4 border-white/20 relative">
+                        <img src="img/hero.jpg" alt="Ecografías y Servicios Veterinarios Pet Salud" class="w-full h-80 sm:h-96 object-cover rounded-2xl">
+                        
+                        <!-- RECTÁNGULO CON ANIMACIÓN DE FLOTAR (animate-float) -->
+                        <div class="absolute -bottom-4 left-6 right-6 bg-petsalud-blue text-white p-3.5 rounded-2xl text-center text-xs font-bold shadow-xl border border-white/20 animate-float">
+                            ✨ Diagnóstico Preciso & Informe en 24 Horas
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- BARRA DESTACADA DE CAMPAÑA DEBAJO DEL HERO -->
+    <section class="py-6 bg-petsalud-red text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">✂️</span>
+                <div>
+                    <h3 class="font-heading text-xl font-bold">Día de Esterilización & Castración (Mestizos)</h3>
+                    <p class="text-xs text-red-100 font-semibold">Lunes en Sede Virreyes | Domingos en Sede Puruchuco (9:00 AM a 1:00 PM)</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 font-heading font-extrabold text-sm text-petsalud-blueDark">
+                <span class="bg-white px-4 py-2 rounded-xl shadow-sm">🐱 Gatos desde: S/ 40</span>
+                <span class="bg-white px-4 py-2 rounded-xl shadow-sm">🐶 Perros (&lt;10kg): S/ 40</span>
+                <span class="bg-white px-4 py-2 rounded-xl shadow-sm">🐰 Conejos desde: S/ 60</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS PRINCIPALES (4 PILARES) -->
+    <section id="beneficios" class="py-16 bg-white/90 border-b border-stone-200 bg-paws">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-petsalud-red font-bold tracking-widest uppercase text-xs block mb-2">Tu Garantía de Confianza</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-stone-900">¿Por qué confiar en Pet Salud?</h2>
+                <div class="w-20 h-1 bg-petsalud-blue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                
+                <div class="p-6 rounded-2xl bg-blue-50/80 border border-blue-100 reveal shadow-sm">
+                    <div class="text-3xl mb-3">🩺</div>
+                    <h3 class="font-heading font-bold text-stone-900 text-lg mb-1">Médicos Colegiados</h3>
+                    <p class="text-xs text-stone-600 font-semibold">Atención por médicos veterinarios experimentados.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-blue-50/80 border border-blue-100 reveal delay-100 shadow-sm">
+                    <div class="text-3xl mb-3">📄</div>
+                    <h3 class="font-heading font-bold text-stone-900 text-lg mb-1">Informes en 24h</h3>
+                    <p class="text-xs text-stone-600 font-semibold">Ecografías y radiografías con entrega rápida de resultados.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-blue-50/80 border border-blue-100 reveal delay-200 shadow-sm">
+                    <div class="text-3xl mb-3">🚗</div>
+                    <h3 class="font-heading font-bold text-stone-900 text-lg mb-1">Movilidad GRATIS</h3>
+                    <p class="text-xs text-stone-600 font-semibold">Para el servicio de Baño y Corte según zona de cobertura.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-blue-50/80 border border-blue-100 reveal delay-300 shadow-sm">
+                    <div class="text-3xl mb-3">📍</div>
+                    <h3 class="font-heading font-bold text-stone-900 text-lg mb-1">2 Sedes Cerca a Ti</h3>
+                    <p class="text-xs text-stone-600 font-semibold">Atención estratégica en Ate (Puruchuco) y Santa Anita (Virreyes).</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOCIONES Y CAMPAÑAS -->
+    <section id="promociones" class="py-16 md:py-24 bg-creamBg bg-paws">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-petsalud-red font-bold tracking-widest uppercase text-xs block mb-2">Campañas con Descuento</span>
+                <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-stone-900">Promociones Especiales</h2>
+                <div class="w-20 h-1 bg-petsalud-blue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Promo 1: Promos Caninas -->
+                <div class="bg-white/95 p-6 rounded-3xl border border-stone-200 shadow-sm hover:shadow-xl transition-all duration-300 reveal delay-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-56 rounded-2xl overflow-hidden mb-5 bg-stone-100 border border-stone-200">
+                            <img src="img/perros.webp" alt="Promos Caninas Pet Salud" class="w-full h-full object-cover">
+                        </div>
+                        <span class="bg-petsalud-blue text-white font-bold text-[10px] uppercase px-3 py-1 rounded-full tracking-wider">Vacunación Canina</span>
+                        <h3 class="font-heading font-bold text-2xl text-stone-900 my-2">Packs Caninos Integrales</h3>
+                        <p class="text-xs text-stone-600 font-semibold mb-4">Planes desde S/ 80 con Vacunas (Cuádruple, Quíntuple, Séxtuple), Pipeta, Desparasitación y Consulta.</p>
+                        <ul class="text-xs text-stone-600 space-y-2 mb-6 font-medium">
+                            <li>✅ <strong>Promo 1 (S/100):</strong> Cuádruple + Pipeta + Hemograma.</li>
+                            <li>✅ <strong>Promo 2 (S/120):</strong> Quíntuple + Pipeta + Hemograma.</li>
+                            <li>✅ <strong>Promo 4 (S/80):</strong> Séxtuple + Pipeta + <strong>¡Baño Gratis!</strong> (&lt;12kg).</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20agendar%20una%20Promo%20Canina%20para%20mi%20perrito." target="_blank" class="w-full bg-petsalud-blue hover:bg-petsalud-blueDark text-white font-bold py-3.5 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>💬 Agendar Promo Canina</span>
+                    </a>
+                </div>
+
+                <!-- Promo 2: Promo Felina -->
+                <div class="bg-white/95 p-6 rounded-3xl border border-stone-200 shadow-sm hover:shadow-xl transition-all duration-300 reveal delay-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-56 rounded-2xl overflow-hidden mb-5 bg-stone-100 border border-stone-200">
+                            <img src="img/gatos.jpg" alt="Promo Felina Pet Salud" class="w-full h-full object-cover">
+                        </div>
+                        <span class="bg-petsalud-red text-white font-bold text-[10px] uppercase px-3 py-1 rounded-full tracking-wider">Especial Gatos</span>
+                        <h3 class="font-heading font-bold text-2xl text-stone-900 my-2">Pack Salud Felino</h3>
+                        <p class="text-xs text-stone-600 font-semibold mb-4">Cuidado integral pensado especialmente para la tranquilidad y nutrición de tu gatito.</p>
+                        <ul class="text-xs text-stone-600 space-y-2 mb-6 font-medium">
+                            <li>✅ Vacuna Triple Felina completa.</li>
+                            <li>✅ Hemograma clínico + Consulta médica.</li>
+                            <li>✅ Corte de uñas + Vitamina Potenza Cats.</li>
+                            <li>💰 <strong>Precio especial: S/ 100.00</strong></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20agendar%20la%20Promo%20Felina%20para%20mi%20gatito." target="_blank" class="w-full bg-petsalud-blue hover:bg-petsalud-blueDark text-white font-bold py-3.5 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>💬 Agendar Promo Felina</span>
+                    </a>
+                </div>
+
+                <!-- Promo 3: Pack No + Pulgas (Bravecto) -->
+                <div class="bg-white/95 p-6 rounded-3xl border border-stone-200 shadow-sm hover:shadow-xl transition-all duration-300 reveal delay-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-56 rounded-2xl overflow-hidden mb-5 bg-stone-100 border border-stone-200">
+                            <img src="img/nopulgas.jpg" alt="Promoción No Mas Pulgas Bravecto" class="w-full h-full object-cover">
+                        </div>
+                        <span class="bg-petsalud-yellow text-white font-bold text-[10px] uppercase px-3 py-1 rounded-full tracking-wider">Protección Total</span>
+                        <h3 class="font-heading font-bold text-2xl text-stone-900 my-2">Pack NO + PULGAS</h3>
+                        <p class="text-xs text-stone-600 font-semibold mb-4">Protege a tu mascota contra pulgas y garrapatas con la pastilla más efectiva del mercado.</p>
+                        <ul class="text-xs text-stone-600 space-y-2 mb-6 font-medium">
+                            <li>✅ Pastilla Bravecto original (hasta 10 kg).</li>
+                            <li>✅ Baño medicado + Corte de uñas.</li>
+                            <li>✅ Depilación de oídos + Consulta básica.</li>
+                            <li>💰 <strong>Precio en Promo: S/ 90.00</strong></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20agendar%20el%20Pack%20NO%20%2B%20PULGAS." target="_blank" class="w-full bg-petsalud-blue hover:bg-petsalud-blueDark text-white font-bold py-3.5 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>💬 Agendar Pack Antipulgas</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ESPECIALIDADES Y SERVICIOS MÉDICOS -->
+    <section id="servicios" class="py-16 md:py-24 bg-white/90 border-y border-stone-200 bg-paws">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-petsalud-red font-bold tracking-widest uppercase text-xs block mb-2">Servicios Integrales</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-stone-900">Especialidades Médicas Veterinarias</h2>
+                <div class="w-20 h-1 bg-petsalud-blue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Servicio 1: Ecografías & Radiografías -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-200 text-center reveal delay-100 hover:shadow-xl transition-all shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-48 rounded-2xl overflow-hidden mb-5 bg-stone-100 border border-stone-200">
+                            <img src="img/ecografia.jpg" alt="Ecografías y Radiografías Pet Salud" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-stone-900 mb-1">Ecografías & Radiografías</h3>
+                        <p class="text-xs text-stone-500 font-medium mb-6">Diagnóstico abdominal, gestación y evaluación de órganos internos. Entrega de informe en 24h.</p>
+                    </div>
+                    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20consultar/agendar%20una%20Ecograf%C3%ADa." target="_blank" class="w-full bg-petsalud-blue hover:bg-petsalud-blueDark text-white font-bold py-3 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>💬 Consultar Ecografías</span>
+                    </a>
+                </div>
+
+                <!-- Servicio 2: Baño + Corte (Movilidad Gratis) -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-200 text-center reveal delay-200 hover:shadow-xl transition-all shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-48 rounded-2xl overflow-hidden mb-5 bg-stone-100 border border-stone-200">
+                            <img src="img/corte.jpg" alt="Baños y Cortes Pet Salud" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-stone-900 mb-1">Baño + Corte (Movilidad Gratis)</h3>
+                        <p class="text-xs text-stone-500 font-medium mb-6">Agua temperada, champú neutro, glándulas anales, oídos, perfume y desparasitación gratis.</p>
+                    </div>
+                    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20agendar%20un%20Ba%C3%B1o%20y%20Corte%20con%20movilidad." target="_blank" class="w-full bg-petsalud-blue hover:bg-petsalud-blueDark text-white font-bold py-3 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>💬 Agendar Baño & Corte</span>
+                    </a>
+                </div>
+
+                <!-- Servicio 3: Campaña de Salud Jueves -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-200 text-center reveal delay-300 hover:shadow-xl transition-all shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-48 rounded-2xl overflow-hidden mb-5 bg-stone-100 border border-stone-200">
+                            <img src="img/salud.jpg" alt="Campaña de Salud Jueves" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-stone-900 mb-1">Campaña de Salud (Jueves)</h3>
+                        <p class="text-xs text-stone-500 font-medium mb-6">Todos los jueves de 9am a 1pm. Hemogramas (S/20), descartes de Distemper, Ehrlichia y Parvo.</p>
+                    </div>
+                    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20consultar%20por%20la%20Campa%C3%B1a%20de%20Salud%20del%20Jueves." target="_blank" class="w-full bg-petsalud-blue hover:bg-petsalud-blueDark text-white font-bold py-3 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>💬 Consultar Campaña Jueves</span>
+                    </a>
+                </div>
+
+                <!-- Servicio 4: Profilaxis Dental -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-200 text-center reveal delay-100 hover:shadow-xl transition-all shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-48 rounded-2xl overflow-hidden mb-5 bg-stone-100 border border-stone-200">
+                            <img src="img/profialxis.jpg" alt="Profilaxis Dental Martes" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-stone-900 mb-1">Profilaxis Dental (Martes)</h3>
+                        <p class="text-xs text-stone-500 font-medium mb-6">Limpieza ultrasónica para prevenir sarro y mal aliento. Gatos S/150 | Perros (&lt;15kg) S/200.</p>
+                    </div>
+                    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20agendar%20Profilaxis%20Dental." target="_blank" class="w-full bg-petsalud-blue hover:bg-petsalud-blueDark text-white font-bold py-3 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>💬 Agendar Profilaxis</span>
+                    </a>
+                </div>
+
+                <!-- Servicio 5: Laboratorio & Descartes -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-200 text-center reveal delay-200 hover:shadow-xl transition-all shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-48 rounded-2xl overflow-hidden mb-5 bg-stone-100 border border-stone-200">
+                            <img src="img/laboratorio.jpg" alt="Laboratorio y Análisis Clínicos" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-stone-900 mb-1">Laboratorio & Descartes</h3>
+                        <p class="text-xs text-stone-500 font-medium mb-6">Perfil bioquímico, hepático, desparasitaciones y descarte rápido de SIDA/Leucemia felina.</p>
+                    </div>
+                    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20consultar%20por%20An%C3%A1lisis%20de%20Laboratorio." target="_blank" class="w-full bg-petsalud-blue hover:bg-petsalud-blueDark text-white font-bold py-3 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>💬 Consultar Laboratorio</span>
+                    </a>
+                </div>
+
+                <!-- Servicio 6: Cirugías & Esterilizaciones -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-200 text-center reveal delay-300 hover:shadow-xl transition-all shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-48 rounded-2xl overflow-hidden mb-5 bg-stone-100 border border-stone-200">
+                            <img src="img/cirujia.jpg" alt="Esterilizaciones y Cirugías" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-stone-900 mb-1">Cirugías & Castraciones</h3>
+                        <p class="text-xs text-stone-500 font-medium mb-6">Cirugías generales y campañas de castración con monitoreo anestésico y medicación del día.</p>
+                    </div>
+                    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20consultar%20por%20Cirug%C3%ADas/Esterilizaciones." target="_blank" class="w-full bg-petsalud-blue hover:bg-petsalud-blueDark text-white font-bold py-3 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>💬 Consultar Cirugías</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE OPINIONES / TESTIMONIOS (PET PARENTS) -->
+    <section id="opiniones" class="py-16 md:py-24 bg-creamBg bg-paws border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-petsalud-red font-bold tracking-widest uppercase text-xs block mb-2">Testimonios Reales</span>
+                <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-stone-900">Lo que dicen las Familias 🐶🐱</h2>
+                <p class="text-stone-600 text-sm mt-3 font-semibold">La tranquilidad de dejar la salud de tu engreído en manos profesionales.</p>
+                <div class="w-20 h-1 bg-petsalud-blue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Opinión 1 -->
+                <div class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm hover:shadow-md transition-all reveal delay-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-lg mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-stone-700 text-xs sm:text-sm leading-relaxed font-semibold italic mb-6">
+                            "Llevé a mi gatito a la campaña de esterilización en la sede Puruchuco. El equipo médico veterinario fue súper cuidadoso. La recuperación fue rapidísima y nos explicaron todo sobre el postoperatorio."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-stone-100">
+                        <div class="w-12 h-12 rounded-full bg-petsalud-blue text-white font-heading font-extrabold text-xl flex items-center justify-center shrink-0 shadow-sm">
+                            M
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-stone-900 leading-tight">Mariana G.</h4>
+                            <span class="text-[11px] text-petsalud-red font-bold">Mamá de Mishi 🐱 (Ate)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opinión 2 -->
+                <div class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm hover:shadow-md transition-all reveal delay-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-lg mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-stone-700 text-xs sm:text-sm leading-relaxed font-semibold italic mb-6">
+                            "Le realizamos una ecografía abdominal a mi perrito Rocky. Me entregaron el informe super completo con imágenes en menos de 24 horas. Excelente diagnóstico y buena atención en la sede Virreyes."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-stone-100">
+                        <div class="w-12 h-12 rounded-full bg-petsalud-red text-white font-heading font-extrabold text-xl flex items-center justify-center shrink-0 shadow-sm">
+                            J
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-stone-900 leading-tight">Jorge L.</h4>
+                            <span class="text-[11px] text-petsalud-blue font-bold">Papá de Rocky 🐶 (Santa Anita)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opinión 3 -->
+                <div class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm hover:shadow-md transition-all reveal delay-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-lg mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-stone-700 text-xs sm:text-sm leading-relaxed font-semibold italic mb-6">
+                            "Aproveché la Promo NO + PULGAS con la pastilla Bravecto y baño. El servicio de movilidad vino a recoger a mi mascota y me la devolvieron impecable y oliendo riquísimo. ¡Totalmente recomendados!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-stone-100">
+                        <div class="w-12 h-12 rounded-full bg-amber-500 text-white font-heading font-extrabold text-xl flex items-center justify-center shrink-0 shadow-sm">
+                            K
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-stone-900 leading-tight">Karen V.</h4>
+                            <span class="text-[11px] text-petsalud-red font-bold">Mamá de Toby 🐕 (Mayorazgo)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- REQUISITOS PREOPERATORIOS -->
+    <section id="requisitos" class="py-16 bg-white/90 border-b border-stone-200 bg-paws">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-petsalud-red font-bold tracking-widest uppercase text-xs block mb-2">Pautas Médicas</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-stone-900">Requisitos para Esterilización / Cirugías</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="bg-white/95 p-8 rounded-3xl border border-stone-200 shadow-sm reveal delay-100">
+                    <div class="w-12 h-12 bg-blue-100 text-petsalud-blue rounded-2xl flex items-center justify-center text-2xl mb-4 font-bold">⏰</div>
+                    <h3 class="font-heading font-bold text-xl text-stone-900 mb-3">Tiempos de Ayuno Requeridos</h3>
+                    <ul class="text-xs text-stone-600 space-y-2.5 font-medium">
+                        <li>📌 <strong>Gatos:</strong> Ayuno de comida mínimo 8 horas (agua hasta 2 horas antes).</li>
+                        <li>📌 <strong>Perros:</strong> Ayuno de comida mínimo 10 horas (agua hasta 2 horas antes).</li>
+                        <li>📌 <strong>Conejos:</strong> Traer recién alimentados (sin ayuno largo).</li>
+                        <li>📌 <strong>Edad mínima:</strong> Perros/Gatos &gt; 5 meses | Conejos &gt; 6 meses.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white/95 p-8 rounded-3xl border border-stone-200 shadow-sm reveal delay-200">
+                    <div class="w-12 h-12 bg-red-100 text-petsalud-red rounded-2xl flex items-center justify-center text-2xl mb-4 font-bold">🎒</div>
+                    <h3 class="font-heading font-bold text-xl text-stone-900 mb-3">¿Qué traer el día de la cita?</h3>
+                    <ul class="text-xs text-stone-600 space-y-2.5 font-medium">
+                        <li>📌 Traer una <strong>manta o frazada</strong> para abrigar a tu mascota post-cirugía.</li>
+                        <li>📌 Traer un <strong>rollo de papel toalla</strong> para su aseo.</li>
+                        <li>📌 <strong>Perros:</strong> Con correa y bozal de ser necesario.</li>
+                        <li>📌 <strong>Gatos y Conejos:</strong> En mochila, canastilla o transportador.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN Y SEDES (Ate & Santa Anita) -->
+    <section id="sedes" class="py-16 md:py-24 bg-creamBg border-t border-stone-200 bg-paws">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-petsalud-red font-bold tracking-widest uppercase text-xs block mb-2">Visítanos</span>
+                <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-stone-900">Nuestras 2 Sedes de Atención</h2>
+                <div class="w-20 h-1 bg-petsalud-blue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                
+                <!-- Sede Puruchuco (Ate) -->
+                <div class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm flex flex-col justify-between reveal delay-100">
+                    <div>
+                        <span class="bg-petsalud-blue text-white font-bold text-[10px] uppercase px-3 py-1 rounded-full tracking-wider">Sede Principal</span>
+                        <h3 class="font-heading font-bold text-2xl text-stone-900 my-3">Sede Puruchuco (Ate)</h3>
+                        
+                        <ul class="space-y-4 text-xs sm:text-sm text-stone-700 font-medium mb-6">
+                            <li class="flex items-start gap-3">
+                                <span>📍</span>
+                                <div><strong>Dirección:</strong> Calle Moscú 153 - Ate (Ref: A las espaldas del Real Plaza Puruchuco, cruzando Av. Javier Prado).</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span>⏰</span>
+                                <div><strong>Esterilizaciones:</strong> Todos los Domingos (9:00 AM a 1:00 PM).</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span>📱</span>
+                                <div><strong>WhatsApp:</strong> 990 261 137 / 959 835 273</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20agendar%20una%20cita%20en%20Sede%20Puruchuco." target="_blank" class="w-full bg-petsalud-blue hover:bg-petsalud-blueDark text-white font-bold py-3.5 px-6 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>📲 Contactar Sede Puruchuco</span>
+                    </a>
+                </div>
+
+                <!-- Sede Virreyes (Santa Anita) -->
+                <div class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm flex flex-col justify-between reveal delay-200">
+                    <div>
+                        <span class="bg-petsalud-red text-white font-bold text-[10px] uppercase px-3 py-1 rounded-full tracking-wider">Sede Santa Anita</span>
+                        <h3 class="font-heading font-bold text-2xl text-stone-900 my-3">Sede Virreyes (Santa Anita)</h3>
+                        
+                        <ul class="space-y-4 text-xs sm:text-sm text-stone-700 font-medium mb-6">
+                            <li class="flex items-start gap-3">
+                                <span>📍</span>
+                                <div><strong>Dirección:</strong> Av. Los Virreyes Mz. A Lote 16 - Santa Anita, Lima.</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span>⏰</span>
+                                <div><strong>Esterilizaciones:</strong> Todos los Lunes (9:00 AM a 1:00 PM).</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span>📱</span>
+                                <div><strong>WhatsApp:</strong> 945 007 284</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="https://wa.me/51945007284?text=Hola%20Pet%20Salud,%20deseo%20agendar%20una%20cita%20en%20Sede%20Virreyes." target="_blank" class="w-full bg-petsalud-red hover:bg-petsalud-redDark text-white font-bold py-3.5 px-6 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md">
+                        <span>📲 Contactar Sede Virreyes</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (FAQ Acordeón) -->
+    <section id="faq" class="py-16 md:py-24 bg-white/90 bg-paws">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12 reveal">
+                <span class="text-petsalud-blue font-bold tracking-widest uppercase text-xs block mb-2">Dudas habituales</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-stone-900">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-4">
+                
+                <details class="group bg-white rounded-2xl border border-stone-200 p-6 cursor-pointer reveal delay-100 shadow-sm">
+                    <summary class="flex justify-between items-center font-bold text-stone-900 text-base sm:text-lg">
+                        ¿Atienden las esterilizaciones por orden de llegada o cita previa?
+                        <span class="text-petsalud-blue transition-transform group-open:rotate-180">▼</span>
+                    </summary>
+                    <p class="text-stone-600 text-sm mt-4 leading-relaxed font-semibold">
+                        La atención en las campañas de esterilización (Lunes en Virreyes y Domingos en Puruchuco) se realiza por estricto orden de llegada de 9:00 AM a 1:00 PM. Recomendamos registrar tus datos por WhatsApp para separar tu cupo.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-stone-200 p-6 cursor-pointer reveal delay-200 shadow-sm">
+                    <summary class="flex justify-between items-center font-bold text-stone-900 text-base sm:text-lg">
+                        ¿En cuánto tiempo entregan los informes de ecografía y radiografía?
+                        <span class="text-petsalud-blue transition-transform group-open:rotate-180">▼</span>
+                    </summary>
+                    <p class="text-stone-600 text-sm mt-4 leading-relaxed font-semibold">
+                        Entregamos el informe médico digital e impreso en un plazo máximo de 24 horas laborables.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-stone-200 p-6 cursor-pointer reveal delay-300 shadow-sm">
+                    <summary class="flex justify-between items-center font-bold text-stone-900 text-base sm:text-lg">
+                        ¿Cómo solicitar el baño con movilidad gratis?
+                        <span class="text-petsalud-blue transition-transform group-open:rotate-180">▼</span>
+                    </summary>
+                    <p class="text-stone-600 text-sm mt-4 leading-relaxed font-semibold">
+                        Envíanos tu ubicación exacta por WhatsApp al 990 261 137 para confirmar si tu domicilio está dentro de nuestro rango de recojo sin costo adicional.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER VETERINARIO (CON FACEBOOK E INSTAGRAM INTEGRADOS) -->
+    <footer class="bg-petsalud-blue text-white pt-16 pb-12 border-t-4 border-petsalud-red relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-blue-800">
+                
+                <!-- Columna 1: Info e Identidad -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center p-1 shadow-md">
+                            <img src="img/logo.png" alt="Pet Salud Logo" class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <span class="font-heading font-extrabold text-2xl text-white block leading-none">PET SALUD</span>
+                            <span class="text-xs text-petsalud-red font-bold block mt-1">Clínica Veterinaria</span>
+                        </div>
+                    </div>
+                    <p class="text-blue-100 text-sm leading-relaxed font-medium mb-6">
+                        Cuidamos la salud y el bienestar de tus mascotas. Médicos cirujanos experimentados, análisis clínicos, ecografías y baño con el amor que merecen.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Enlaces Rápidos -->
+                <div class="md:col-span-3">
+                    <h4 class="font-heading font-bold text-lg text-white mb-6">Servicios Destacados</h4>
+                    <ul class="space-y-3 text-sm text-blue-100 font-medium">
+                        <li><a href="#promociones" class="hover:text-white transition-colors">Campañas de Esterilización</a></li>
+                        <li><a href="#promociones" class="hover:text-white transition-colors">Promos Caninas & Felinas</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition-colors">Ecografías & Radiografías</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition-colors">Baño + Corte (Movilidad Gratis)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto y Redes Sociales -->
+                <div class="md:col-span-4">
+                    <h4 class="font-heading font-bold text-lg text-white mb-6">Contacto Directo</h4>
+                    <p class="text-sm text-blue-100 mb-2">📱 WhatsApp Puruchuco: +51 990 261 137</p>
+                    <p class="text-sm text-blue-100 mb-2">📱 WhatsApp Virreyes: +51 945 007 284</p>
+                    <p class="text-sm text-blue-100 mb-6">📍 Calle Moscú 153 - Ate, Lima</p>
+                    
+                    <p class="text-xs font-bold text-blue-100 uppercase tracking-wider mb-3">Síguenos en nuestras redes:</p>
+                    <div class="flex flex-wrap gap-2.5">
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/ClinicaVet.PetSalud?locale=es_LA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blue-800 hover:bg-petsalud-red text-white font-semibold text-xs px-4 py-2 rounded-full border border-blue-700 transition-all">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            <span>Facebook</span>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/pet_salud_/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blue-800 hover:bg-petsalud-red text-white font-semibold text-xs px-4 py-2 rounded-full border border-blue-700 transition-all">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-blue-200 gap-4 font-medium">
+                <p>© 2026 Veterinaria Pet Salud. Todos los derechos reservados.</p>
+                <p>Salud y Bienestar para quienes más amas 🐾</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/51990261137?text=Hola%20Pet%20Salud,%20deseo%20agendar%20una%20cita." target="_blank" aria-label="Contacto WhatsApp" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-all">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.996.589 3.854 1.603 5.421l-1.635 5.98 6.136-1.61c1.517.88 3.272 1.388 5.127 1.388 5.514 0 10-4.486 10-10s-4.486-10-10.032-10zm5.82 14.179c-.244.688-1.428 1.354-1.977 1.411-.519.054-1.189.245-3.837-.828-3.21-1.299-5.234-4.57-5.393-4.783-.158-.213-1.299-1.73-1.299-3.298 0-1.568.82-2.338 1.11-2.658.291-.32.635-.4.847-.4.213 0 .425.002.609.01.196.008.458-.074.717.548.263.629.898 2.193.978 2.355.08.163.133.353.026.567-.106.213-.159.346-.318.533-.159.187-.335.417-.478.56-.159.158-.325.33-.14.647.186.318.828 1.368 1.776 2.213 1.22 1.087 2.248 1.424 2.566 1.583.318.158.503.133.688-.08.186-.213.795-.927 1.008-1.245.213-.318.425-.265.716-.158.291.106 1.854.874 2.172 1.033.318.158.53.238.609.37.08.133.08.767-.164 1.455z"/></svg>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function openMobileMenu() {
+                mobileOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileOverlay.classList.remove('opacity-0');
+                    mobileSidebar.classList.remove('translate-x-full');
+                }, 10);
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function closeMobileMenu() {
+                mobileSidebar.classList.add('translate-x-full');
+                mobileOverlay.classList.add('opacity-0');
+                setTimeout(() => {
+                    mobileOverlay.classList.add('hidden');
+                    document.body.classList.remove('overflow-hidden');
+                }, 300);
+            }
+
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+            if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMobileMenu);
+            if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            // Acordeón FAQ
+            const faqDetails = document.querySelectorAll('#faq details');
+            faqDetails.forEach((targetDetail) => {
+                targetDetail.addEventListener('click', () => {
+                    faqDetails.forEach((detail) => {
+                        if (detail !== targetDetail) detail.removeAttribute('open');
+                    });
+                });
+            });
+
+            // Animaciones reveal al scroll
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealOnScroll.observe(el));
+        });
+    </script>
+
+</body>
+</html>
